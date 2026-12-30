@@ -1,3 +1,11 @@
-import a from'fs'
-let{MAKEFUN_INPUT_DIR:I,MAKEFUN_OUTPUT_DIR:O}=process.env,[f]=a.readdirSync(I)
-a.writeFileSync(O+'/'+f.slice(0,-2)+'out',a.readFileSync(I+'/'+f).map(b=>b^32*((b|32)>96&&(b|32)<123)))
+// A small program: read the input, solve the problem, print the answer. Every function takes plain values and
+// returns plain values, so each can be tested on its own.
+
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, dirname, basename, resolve } from 'node:path';
+const INPUT = process.env.INPUT_DIR ?? '/input';
+for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
+  const path = resolve(join(INPUT, name));
+  const text = readFileSync(path);
+  writeFileSync(join('/output', name.slice(0, -2) + 'out'), text.map((b) => b ^ 32 * ((b | 32) - 97 >>> 0 < 26)));
+}
